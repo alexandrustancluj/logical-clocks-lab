@@ -72,9 +72,9 @@ python lamport_clock.py
 
 ---
 
-## Part 1: Annotated Code Walkthrough (`vector_clock.py`)
+## Part 1: Vector clock implementation (`vector_clock.py`)
 
-Below is the complete, commented implementation of the Tkinter Vector Clock visualizer.
+Below is the complete implementation of the Tkinter Vector Clock visualizer.
 
 ```python
 import numpy as np
