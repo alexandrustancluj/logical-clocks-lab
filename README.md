@@ -9,7 +9,7 @@ This lab is divided into two main parts:
 
 ---
 
-## Main Concepts
+## Concepts
 
 ### 1. The Happened-Before Relationship ($a \rightarrow b$)
 Event $a$ happens before event $b$ ($a \rightarrow b$) if:
@@ -17,13 +17,13 @@ Event $a$ happens before event $b$ ($a \rightarrow b$) if:
 * $a$ is the sending of a message by one process, and $b$ is the receipt of that same message by another process.
 * **Transitivity:** If $a \rightarrow b$ and $b \rightarrow c$, then $a \rightarrow c$.
 
-### 2. Lamport Logical Clocks
+### 2. Lamport clocks
 Each process $P_i$ maintains a single integer counter $C_i$ (initialized to `0`):
 * **Local / Send Event:** Before executing an event or sending a message, $P_i$ increments its clock: $C_i = C_i + 1$. When sending message $m$, it attaches timestamp $ts(m) = C_i$.
 * **Receive Event:** Upon receiving message $m$, $P_j$ updates its clock: $C_j = \max(C_j, ts(m)) + 1$.
 * *Limitation:* While $a \rightarrow b \implies C(a) < C(b)$, the reverse is not necessarily true. Lamport clocks alone cannot detect concurrent events.
 
-### 3. Vector Clocks
+### 3. Vector clocks
 To capture true causality and detect concurrent events, each process $P_i$ maintains an array (vector) $VC_i$ of size $N$ (where $N$ is the number of processes), initialized to zeros:
 * **Local / Send Event:** $P_i$ increments its own index: $VC_i[i] = VC_i[i] + 1$. When sending $m$, it attaches $ts(m) = VC_i$.
 * **Receive Event:** Upon receiving $m$, $P_j$ updates every element $k$: $VC_j[k] = \max(VC_j[k], ts(m)[k])$, and then increments its own index: $VC_j[j] = VC_j[j] + 1$.
