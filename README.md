@@ -647,7 +647,7 @@ if __name__ == '__main__':
 
 ---
 
-## Student Exercises
+## Exercises
 
 Complete the following 4 exercises to demonstrate your understanding of logical clocks and distributed coordination.
 
