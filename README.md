@@ -661,7 +661,7 @@ Using `vector_clock.py`, create a timeline with 3 processes ($p_0, p_1, p_2$) co
 * **Task:** Extend the `Application` class so that clicking **Calculate Timestamps** also compares all pairs of calculated vector timestamps and prints out which pairs of events are **concurrent** ($VC(a) \parallel VC(b)$, meaning neither $VC(a) < VC(b)$ nor $VC(b) < VC(a)$).
 * **Expected Outcome:** A clear summary printed in the terminal identifying all concurrent event pairs in your drawn diagram.
 
-### Exercise 3: Add a Shared Resource State & Audit Log (Part 2)
+### Exercise 3: Add a Shared Resource State & Log (Part 2)
 Currently, processes simulate using the resource with `time.sleep()`.
 * **Task:** Add a shared file (e.g., `shared_ledger.txt`) or an in-memory counter on the server that processes modify while inside the critical section. Add a new RPC `WriteData(DataRequest) returns (DataResponse)` to `lamport_mutex.proto` and recompile.
 * **Requirements:**
