@@ -1,0 +1,30 @@
+{
+  "name": "Distributed Systems Lab 5",
+  "image": "://microsoft.com",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+  },
+  "remoteEnv": {
+    "DISPLAY": ":1"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y python3-tk && pip install --no-cache-dir -r requirements.txt && if [ -f lamport_mutex.proto ]; then python -m grpc_tools.protoc -I . --python_out=. --grpc_python_out=. lamport_mutex.proto; fi",
+  "forwardPorts":,
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop (Tkinter GUI)",
+      "onAutoForward": "notify"
+    },
+    "50051": {
+      "label": "gRPC Server",
+      "onAutoForward": "silent"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "zxh404.vscode-proto3"
+      ]
+    }
+  }
+}

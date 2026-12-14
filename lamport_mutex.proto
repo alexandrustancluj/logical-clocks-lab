@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+package lamportmutex;
+
+// Service defining remote procedures for distributed mutual exclusion
+service ResourceCoordinator {
+  // Called by a process to request exclusive access to the critical section
+  rpc RequestAccess(AccessRequest) returns (AccessResponse) {}
+  // Called by a process to release the critical section when finished
+  rpc ReleaseAccess(ReleaseRequest) returns (ReleaseResponse) {}
+}
+
+message AccessRequest {
+  string process_id = 1; // Unique identifier of the requesting process (e.g., "Process-A")
+  int64 timestamp = 2;   // Sender's local Lamport timestamp at the moment of request
+}
+
+message AccessResponse {
+  bool granted = 1;            // True once access is granted
+  int64 server_timestamp = 2;  // Server's updated Lamport clock upon granting
+  string message = 3;          // Informational status message
+}
+
+message ReleaseRequest {
+  string process_id = 1; // Identifier of the process releasing the resource
+  int64 timestamp = 2;   // Sender's local Lamport timestamp at the moment of release
+}
+
+message ReleaseResponse {
+  int64 server_timestamp = 1;  // Server's updated Lamport clock upon release
+}
